@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>FIO Big Data Process</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f0;--sf:#fff;--tx:#1d2a24;--mu:#5d6b63;--ln:#d5ddd5;--g:#1f4a37;--g2:#2f6b50;--am:#b8741f;--rd:#a8412f;--rb:#faeee9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a15;--sf:#1a2620;--tx:#e6ede8;--mu:#9bab9f;--ln:#2c3b33;--g:#6fbf98;--g2:#4f9c78;--am:#e0a050;--rd:#e58a76;--rb:#2c1d19;color-scheme:dark}}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font:15px/1.6 'Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#1f4a37;color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--sf);border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:1;min-width:130px;border:0;background:none;color:var(--mu);padding:12px 8px;font:inherit;font-weight:500;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--g);border-color:var(--g);font-weight:700}
+main{max-width:1060px;margin:0 auto;padding:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.on{color:#10201a}}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;background:var(--bg);border-radius:8px;padding:10px;margin-bottom:12px;font-size:13px}
+.gl b{display:block;color:var(--mu);font-weight:500;font-size:12px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{font-size:13px;color:var(--mu);display:block}
+input,select{width:100%;padding:8px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--tx);font:inherit}
+.btn{background:var(--g);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10201a}}
+.btn.s{background:none;color:var(--g);border:1px solid var(--g);font-weight:500}
+header .btn.s{color:#fff;border-color:#fff8;padding:6px 12px;font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}th{color:var(--mu);font-weight:500}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.kp div{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px}.kp b{font-size:20px;display:block}.kp span{font-size:12px;color:var(--mu)}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}.bar i{display:block;height:14px;background:var(--g2);border-radius:3px;min-width:2px}.bar span.l{width:150px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.jr{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:6px;overflow-x:auto}
+.jr div{border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:12.5px;background:var(--sf)}.jr h4{margin:0 0 4px;font-size:13px;color:var(--g)}
+.jr em{font-style:normal;display:inline-block;margin-top:4px;padding:1px 7px;border-radius:10px;background:var(--rb);color:var(--rd);font-size:11.5px}
+.un{background:var(--rb);border-radius:8px;padding:12px}.un li{margin:4px 0}.un .n{float:right;font-weight:700;color:var(--rd)}
+.pf{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13.5px}.pf b{color:var(--mu);font-weight:500}
+q{display:block;font-size:16px;margin:0 0 10px;color:var(--g);font-weight:500}
+.mu{color:var(--mu);font-size:13px}.dz{border:2px dashed var(--g2);border-radius:10px;padding:20px;text-align:center;cursor:pointer;background:var(--bg);margin-top:10px}.dz.on{border-color:var(--am);background:var(--sf)}.gc{border:1px solid var(--ln);border-radius:8px;padding:10px;margin:8px 0;font-size:13.5px}.gc select{width:auto;padding:4px;font-size:12.5px}.ck{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.ck label{display:flex;gap:4px;align-items:center;color:var(--tx)}.ck input{width:auto}.hide{display:none}
+</style></head><body>
+<header><div class="hd"><div><h1>FIO Big Data Process</h1><p>จากข้อมูล Big Data สู่ความเข้าใจลูกค้าเชิงลึกและนวัตกรรม · อ.อ.ป.</p></div>
+<div><button class="btn s" onclick="load()">รีเฟรชข้อมูล</button></div></div></header>
+<nav id="nav"></nav>
+<main id="m"></main>
+<script>
+if(typeof google==='undefined'){(function(){const K='fio_local',st=()=>JSON.parse(localStorage.getItem(K)||'{"r":[],"g":null,"i":{}}'),sv=x=>localStorage.setItem(K,JSON.stringify(x));
+const api={getAll:()=>{const s=st();return JSON.stringify({me:'',records:s.r,groups:s.g,innov:s.i})},addRecord:(rj,fj)=>{const s=st(),r=JSON.parse(rj);r.id='l'+Date.now();r.fl=JSON.parse(fj||'[]').map(f=>({id:'',n:f.n,z:f.z,u:'#'}));s.r.push(r);sv(s);return JSON.stringify(r)},deleteRecord:id=>{const s=st();s.r=s.r.filter(x=>x.id!=id);sv(s);return 'ok'},saveGroups:j=>{const s=st();s.g=JSON.parse(j);sv(s)},saveInnov:j=>{const s=st();s.i=JSON.parse(j);sv(s)}};
+const mk=(ok,no)=>new Proxy({},{get:(t,n)=>n=='withSuccessHandler'?(f=>mk(f,no)):n=='withFailureHandler'?(f=>mk(ok,f)):(...a)=>setTimeout(()=>{try{const r=api[n](...a);ok&&ok(r)}catch(e){no&&no(e)}},0)});
+window.google={script:{run:mk()}};
+const b=document.createElement('div');b.style.cssText='background:#b8741f;color:#fff;padding:6px 14px;font-size:13px';b.textContent='โหมดทดลองบนเครื่องนี้ — ข้อมูลเก็บในเบราว์เซอร์ ไม่ใช่ระบบจริงของ Apps Script (ไฟล์แนบไม่ถูกอัปโหลด)';document.body.prepend(b)})()}
+
+const SG={e:'ลูกค้าต่างชาติ / Expat',g:'วัยทำงานรุ่นใหม่ (Gen Y–Z)',b:'B2B เอกชน / Interior Designer',c:'กลุ่มสายรักษ์ธรรมชาติ'};
+const SK=Object.keys(SG);
+const ST=['รับรู้','สนใจ','พิจารณา','ตัดสินใจซื้อ','ใช้งาน','บอกต่อ'];
+const NT=['ข้อมูลสินค้า/สเปกครบถ้วน','มาตรฐานรับรอง (FSC/CE/E0)','ตรวจสอบย้อนกลับแหล่งที่มา','ที่ปรึกษา/บริการออกแบบ','จัดส่ง/ติดตั้ง/หลังขายรวดเร็ว','ติดตามสถานะคำสั่งซื้อ','ตัวอย่างวัสดุจริง','ดีไซน์ทันสมัย','สิทธิพิเศษ/สมาชิก','กิจกรรมร่วมสร้างสังคม','คอลเลกชันหลากหลาย/เทรนด์','ช่องทางสื่อสารตอบไว'];
+const CH=['Website','LINE OA','Facebook','Instagram','TikTok','YouTube','Email'];
+const C=[
+{n:'แนวโน้มตลาดปัจจุบันและอนาคต',src:'ภาวะเศรษฐกิจ/อุตสาหกรรม รายงานวิจัยตลาด ราคาผลิตภัณฑ์ไม้ ข้อมูลภาครัฐและเอกชน',fq:'ต่อเนื่อง สรุปรายไตรมาส',ow:'สำนักธุรกิจและการตลาด · งานนวัตกรรม',st:'ฐานข้อมูลกลาง Big Data · Customer Database',seg:0,f:[['topic','หัวข้อแนวโน้ม','t'],['src','แหล่งอ้างอิง','t']]},
+{n:'ความพึงพอใจของลูกค้า',src:'แบบสอบถาม ประเมินคุณภาพสินค้า/บริการ ข้อเสนอแนะและข้อร้องเรียน',fq:'ต่อเนื่อง/หลังให้บริการ สรุปรายปี',ow:'สำนักธุรกิจและการตลาด · หน่วยงานเจ้าของผลิตภัณฑ์',st:'ฐานข้อมูลกลาง Big Data · Customer Database',f:[['ch','ที่มา','s',['แบบสอบถาม','หลังขาย','ข้อร้องเรียน','ข้อเสนอแนะ']],['cm','ความคิดเห็น','t']]},
+{n:'ข้อมูลทางการเงินของลูกค้า',src:'ข้อมูลซื้อขาย การชำระเงิน ใบเสร็จ รายได้จากการจำหน่ายและให้บริการ',fq:'รายเดือน สรุปรายไตรมาส/ปี',ow:'สำนักบัญชีและการเงิน · หน่วยงานที่จำหน่าย',st:'ฐานข้อมูลกลาง Big Data · ระบบบัญชีและการเงิน',f:[['prod','สินค้า/บริการ','t'],['ty','ประเภท','s',['ซื้อสินค้า','ชำระบริการ']]]},
+{n:'พฤติกรรมของลูกค้า',src:'ประวัติซื้อและใช้บริการ ความถี่ซื้อ ซื้อซ้ำ แยกตามประเภทธุรกิจ ภูมิศาสตร์ ประชากรศาสตร์',fq:'ต่อเนื่อง สรุปรายไตรมาส',ow:'สำนักธุรกิจและการตลาด · หน่วยงานเจ้าของผลิตภัณฑ์',st:'ฐานข้อมูลกลาง Big Data · Customer Database',f:[['prod','สินค้า/บริการ','t']]},
+{n:'สัมภาษณ์กลุ่มลูกค้าปัจจุบัน/อนาคต',src:'สัมภาษณ์ลูกค้า Focus Group สำรวจความคิดเห็น ประเภทสินค้าที่สนใจ ความต้องการตลาด',fq:'หลังให้บริการ หรือเมื่อพัฒนาผลิตภัณฑ์ใหม่ สรุปรายปี',ow:'สำนักธุรกิจและการตลาด · งานนวัตกรรม',st:'ฐานข้อมูลกลาง Big Data · Customer Database',f:[['kind','ประเภท','s',['แบบสอบถาม','บทสัมภาษณ์']],['cm','หัวข้อ/สรุปผล','t']]},
+{n:'สถิติการเข้าใช้ระบบสารสนเทศ',src:'System Log สถิติเข้าชมเว็บไซต์ การใช้งานระบบออนไลน์ แพลตฟอร์มดิจิทัล อ.อ.ป.',fq:'ต่อเนื่อง สรุปรายปี',ow:'ฝ่ายสารสนเทศ · ฝ่ายสื่อสารองค์กร',st:'ฐานข้อมูลกลาง Big Data · ฐานข้อมูลระบบสารสนเทศ',f:[['ch','ช่องทาง','s',CH],['vis','จำนวนการเข้าใช้','n']]}];
+const P={
+e:{nm:'David',q:'ต้องการไม้คุณภาพดี ดีไซน์สวย เข้ากับบ้านและไลฟ์สไตล์ในไทยอย่างยั่งยืน',pf:[['อายุ','30–50 ปี · ชาย 60% / หญิง 40%'],['ที่อยู่','กรุงเทพฯ เชียงใหม่ ภูเก็ต พัทยา หัวหิน'],['อาชีพ','ผู้บริหาร ผู้เชี่ยวชาญ นักธุรกิจ Digital Nomad'],['รายได้','100,000–300,000+ บาท/เดือน'],['สื่อ','Facebook Instagram YouTube Google LINE OA']],
+nd:[[0,'สเปก การดูแลรักษา แหล่งที่มา เป็นภาษาอังกฤษครบ'],[1,'มาตรฐานสากล FSC CE E0 Low VOC'],[3,'ออกแบบและให้คำปรึกษาโดยผู้เชี่ยวชาญที่เข้าใจชาวต่างชาติ'],[4,'สั่งซื้อ ติดตั้ง หลังขายที่รวดเร็วเชื่อถือได้'],[7,'ดีไซน์สากลผสานเอกลักษณ์วัสดุไม้ไทย']],
+j:['ทำคอนเทนต์ภาษาอังกฤษ โชว์จุดเด่นไทยและความยั่งยืน','นำเสนอผลงานและไอเดียตกแต่งที่ตอบโจทย์สไตล์สากล','ให้ข้อมูล Spec มาตรฐาน ใบรับรองอย่างโปร่งใส','กระบวนการสั่งซื้อติดตั้งง่าย มีทีมงานมืออาชีพ','บริการหลังการขายดูแลต่อเนื่อง','สร้างความสัมพันธ์ระยะยาว สิทธิพิเศษลูกค้าต่างชาติ']},
+g:{nm:'มิน',q:'อยากใช้ของที่ดีต่อโลก ดีต่อคน และช่วยให้ชีวิตสะดวกขึ้น',pf:[['อายุ','25–35 ปี · หญิง 55% / ชาย 45%'],['ที่อยู่','กรุงเทพฯ ปริมณฑล เมืองใหญ่'],['อาชีพ','พนักงานเอกชน ฟรีแลนซ์ เจ้าของธุรกิจออนไลน์'],['รายได้','20,000–50,000 บาท/เดือน'],['สื่อ','Instagram Facebook TikTok LINE OA YouTube']],
+nd:[[2,'เห็นข้อมูลการผลิตและที่มาของไม้ชัดเจน ตรวจสอบได้'],[7,'ดีไซน์ทันสมัย เข้าไลฟ์สไตล์คนรุ่นใหม่'],[4,'จัดส่งรวดเร็ว ตรวจสอบสถานะง่าย'],[11,'ช่องทางสื่อสารเข้าถึงง่าย ตอบเร็ว ข้อมูลครบ'],[8,'โปรแกรมสมาชิก/สิทธิพิเศษที่คุ้มค่า']],
+j:['สร้างการรับรู้ผ่านคอนเทนต์ น่าสนใจ เน้นสิ่งแวดล้อม','ให้ข้อมูลครบ เข้าถึงง่าย มีรีวิวจริง','สื่อสารจุดเด่นด้านคุณภาพ ความยั่งยืน ความคุ้มค่า','ทำให้สั่งซื้อง่าย สะดวก ปลอดภัย หลายช่องทาง','ดูแลลูกค้าต่อเนื่อง บริการหลังการขายที่รวดเร็ว','สร้าง Community และกิจกรรมร่วมกับลูกค้า']},
+b:{nm:'ต้น',q:'มองหาวัสดุไม้ที่สวยงาม เชื่อถือได้ และช่วยให้งานออกแบบโดดเด่นและยั่งยืน',pf:[['อายุ','30–45 ปี · ชาย 60% / หญิง 40%'],['ที่อยู่','กรุงเทพฯ ปริมณฑล เมืองใหญ่'],['อาชีพ','เจ้าของบริษัทออกแบบภายใน / Interior Designer / ผู้จัดการโครงการ'],['รายได้','ธุรกิจ 500,000–5,000,000 บาท/เดือน'],['สื่อ','Website Instagram Facebook LINE OA Email Exhibition']],
+nd:[[0,'ข้อมูล Spec และคุณสมบัติเทคนิคละเอียดที่เดียว'],[6,'ตัวอย่างวัสดุจริงให้เลือกหลากหลายและรวดเร็ว'],[3,'คำปรึกษาด้านวัสดุ ออกแบบ ร่วมกับทีมเทคนิค'],[1,'มาตรฐานและความยั่งยืน เช่น FSC ชัดเจน'],[5,'ระบบติดตามสถานะสั่งซื้อและจัดส่งแบบเรียลไทม์'],[10,'คอลเลกชันใหม่และเทรนด์ดีไซน์อัปเดตเสมอ']],
+j:['สร้างการรู้จักแบรนด์ในกลุ่มนักออกแบบ/สถาปนิก','แคตตาล็อกออนไลน์ ตัวอย่างวัสดุ กรณีศึกษา','คำปรึกษาเชิงเทคนิค ส่งตัวอย่างรวดเร็ว','เสนอราคาโปร่งใส จัดส่งตรงเวลา ติดตามคำสั่งซื้อ','ดูแลหลังขาย คำแนะนำการติดตั้ง รับฟังปัญหา','โปรแกรมพาร์ทเนอร์/สมาชิก เชิญร่วมกิจกรรมเทรนด์']},
+c:{nm:'กรีน',q:'เลือกใช้ผลิตภัณฑ์ไม้ที่มาจากแหล่งปลูกอย่างยั่งยืน เพื่อโลกที่ดีของเราและอนาคต',pf:[['อายุ','30–55 ปี · หญิง 60% / ชาย 40%'],['ที่อยู่','เมือง/จังหวัดใหญ่ และแหล่งท่องเที่ยวธรรมชาติ'],['อาชีพ','ธุรกิจท่องเที่ยว เกษตรกร ครู SME ข้าราชการ'],['รายได้','15,000–60,000 บาท/เดือน'],['สื่อ','Facebook LINE OA YouTube Website Instagram']],
+nd:[[2,'ข้อมูลน่าเชื่อถือและโปร่งใสเรื่องแหล่งที่มาของไม้'],[7,'สินค้าดีไซน์สวยทันสมัยแต่คงความเป็นธรรมชาติ'],[10,'ตัวเลือกหลากหลาย ทั้งดีไซน์ ฟังก์ชัน ขนาด'],[4,'สั่งซื้อออนไลน์ จัดส่ง รับประกันสะดวกรวดเร็ว'],[9,'ร่วมกิจกรรมสร้างผลกระทบเชิงบวกต่อสิ่งแวดล้อมและสังคม']],
+j:['สร้างการรับรู้ผ่านคอนเทนต์ที่น่าเชื่อถือ เล่าเรื่องการปลูกป่า','ให้ข้อมูลโปร่งใส มีเนื้อหาความรู้และรีวิว','สื่อสารเด่นเรื่องความยั่งยืน คุณภาพ การรับรอง','ซื้อสะดวก มีโปรโมชั่น จัดส่งรวดเร็ว','บริการหลังขายที่ดี มีคู่มือการใช้งาน','สร้าง Community สิทธิพิเศษ/กิจกรรมเพิ่มความภักดี']}};
+let D=[],tab=0,cat=0,sg='e',lb='';
+const BS=['ประเภทธุรกิจ','ภูมิศาสตร์','ประชากรศาสตร์','พฤติกรรมการซื้อ'],TM=['ปัจจุบัน','อนาคต','ทั้งสอง'],PT=['สูง','กลาง','ต่ำ','ยังไม่ประเมิน'];
+const dg=()=>[['c0','กลุ่มลูกค้าหน่วยงานราชการและนิติบุคคล','ปัจจุบัน','ประเภทธุรกิจ','ซื้อไม้ ไม้แปรรูป และผลิตภัณฑ์ในรูปแบบโครงการ · มักซื้อตามฤดูกาลหรืองบประมาณ (รายงานไตรมาส 4/2568)',[3],''],['c1','กลุ่มลูกค้าวัยกลางคน–ผู้สูงอายุ','ปัจจุบัน','ประชากรศาสตร์','นิยมสินค้าทนทาน เช่น เฟอร์นิเจอร์ไม้จริง ติดต่อผ่านช่องทางราชการและโทรศัพท์ (รายงานไตรมาส 4/2568)',[3],''],
+['g0',SG.g,'อนาคต','ประชากรศาสตร์','ต้องการสินค้าดีไซน์ ใช้ในคอนโดหรือบ้านสมัยใหม่ · ขายออนไลน์ (Lazada, Shopee, LINE OA) (รายงานไตรมาส 4/2568)',[0],'g'],['g1',SG.c,'อนาคต','พฤติกรรมการซื้อ','สนใจไม้แท้และการท่องเที่ยวยั่งยืน · แคมเปญ “ปลูกต้นไม้ = ซื้อไม้ยั่งยืน” (รายงานไตรมาส 4/2568)',[0],'c'],['g2',SG.b,'อนาคต','ประเภทธุรกิจ','ต้องการไม้แปรรูปคุณภาพสูง/สั่งผลิตจำนวนมาก · ข้อเสนอราคาพิเศษและโปรโมชันโครงการ (รายงานไตรมาส 4/2568)',[0],'b'],['g3',SG.e,'อนาคต','ภูมิศาสตร์','นิยมไม้สักและสินค้าท้องถิ่น · e-commerce ร่วมกับหน่วยงานท่องเที่ยว สื่อภาษาอังกฤษ (รายงานไตรมาส 4/2568)',[0],'e'],
+['c2','ลูกค้าซื้อซ้ำระดับสูง (20 ครั้งขึ้นไป) — ผู้ประกอบการคู่ค้าประจำ','ปัจจุบัน','พฤติกรรมการซื้อ','11 ราย · ลูกค้าภักดีสูง ศักยภาพรายได้สูง ควรดูแลแบบ Key Account/VIP (รายงานไตรมาส 4/2568)',[3],'','สูง'],['c3','ลูกค้าซื้อซ้ำระดับกลาง (10–19 ครั้ง) — ผู้รับเหมา/ผู้ประกอบการรายโครงการ','ปัจจุบัน','พฤติกรรมการซื้อ','23 ราย · กลุ่มเป้าหมายหลักที่ควรผลักดันให้เติบโตเป็นระดับสูงด้วยกิจกรรมเฉพาะกลุ่มและ CRM (รายงานไตรมาส 4/2568)',[3],'','สูง'],['c4','ลูกค้าซื้อซ้ำระดับต้น (6–9 ครั้ง) — บุคคลทั่วไปที่ซื้อไม้ใช้เอง','ปัจจุบัน','พฤติกรรมการซื้อ','46 ราย · ฐานลูกค้าซื้อซ้ำที่ใหญ่ที่สุด ควรกระตุ้นให้ซื้อถี่ขึ้นด้วยสิทธิสมาชิกและการให้ข้อมูล (รายงานไตรมาส 4/2568)',[3],'','กลาง'],['c5','ลูกค้าพื้นที่ ออป.ตะวันออกเฉียงเหนือ','ปัจจุบัน','ภูมิศาสตร์','อุบลราชธานี มุกดาหาร ขอนแก่น · ซื้อซ้ำระดับต้น–กลาง · ส่วนใหญ่บุคคลทั่วไป (ไม้สัก ไม้กระยาเลย) ใช้ไม้ก่อสร้างในท้องถิ่น',[3],'','กลาง'],['c6','ลูกค้าพื้นที่ ออป.กลาง','ปัจจุบัน','ภูมิศาสตร์','กรุงเทพฯ สมุทรปราการ นนทบุรี · ซื้อซ้ำระดับกลาง–สูงจำนวนมาก · นิติบุคคลสัดส่วนสูง (ไม้แปรรูป ผลิตภัณฑ์ไม้) ต้องการสินค้ามาตรฐานต่อเนื่อง',[3],'','สูง'],['c7','ลูกค้าพื้นที่ ออป.ใต้','ปัจจุบัน','ภูมิศาสตร์','สุราษฎร์ธานี กระบี่ นครศรีธรรมราช · ซื้อซ้ำระดับต้น–กลาง · ผสมนิติบุคคลและบุคคลทั่วไป ซื้อเป็นรอบตามโครงการก่อสร้างและท่องเที่ยว',[3],'','กลาง'],['c8','ลูกค้าพื้นที่ ออป.เหนือบน','ปัจจุบัน','ภูมิศาสตร์','แพร่ เชียงใหม่ กรุงเทพฯ · ซื้อซ้ำระดับกลาง · บุคคลทั่วไปสัดส่วนสูง (ไม้สัก) เน้นคุณภาพมากกว่าปริมาณ',[3],'','กลาง'],['c9','ลูกค้าพื้นที่ ออป.เหนือล่าง','ปัจจุบัน','ภูมิศาสตร์','สุโขทัย กรุงเทพฯ แพร่ · ซื้อซ้ำส่วนใหญ่ระดับต้น · บุคคลทั่วไปเป็นหลัก ยังพัฒนาเป็นลูกค้าซื้อซ้ำระดับกลางได้',[3],'','กลาง'],['c10','ลูกค้าพื้นที่ ส.คช. (สำนักคลังและค้าผลิตภัณฑ์ไม้)','ปัจจุบัน','ภูมิศาสตร์','กรุงเทพฯ ชลบุรี เชียงใหม่ · ซื้อซ้ำระดับกลาง–สูง · นิติบุคคลเป็นหลัก (ไม้แปรรูป ผลิตภัณฑ์ไม้) พร้อมเชิงพาณิชย์สูง',[3],'','สูง']].map(([id,n,t,basis,desc,ev,pk,pot])=>({id,n,t,basis,desc,ev,pot:pot||'ยังไม่ประเมิน',pk:pk||({c0:'r0',c1:'r1',c2:'r2',c3:'r3',c4:'r4'})[id]||''}));
+let G=dg(),IS={},ME='';
+const sg2=()=>{google.script.run.saveGroups(JSON.stringify(G))};
+const sv=()=>{};
+const $=s=>document.querySelector(s),sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:0,f1=x=>x.toFixed(1),fm=x=>Math.round(x).toLocaleString('th-TH');
+const TABS=['① ป้อนข้อมูล 6 ด้าน','② คลังข้อมูล Big Data','③ Data Analytic','④ Persona · Journey · Unmet Need','⑤ นวัตกรรมจาก Unmet Need'];
+function nav(){$('#nav').innerHTML=TABS.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};R()">${t}</button>`).join('')}
+function R(){nav();[v1,v2,v3,v4,v5][tab]();window.scrollTo(0,0)}
+function v1(){const c=C[cat];
+$('#m').innerHTML=`<div class="card"><h2>กำหนดและรวบรวมข้อมูล Big Data จากแหล่งภายในและภายนอก</h2><div class="chips">${C.map((x,i)=>`<button class="chip ${i==cat?'on':''}" onclick="cat=${i};v1()">${i+1}. ${x.n} (${D.filter(d=>d.c==i).length})</button>`).join('')}</div>
+<div class="gl"><div><b>แหล่งที่มาของข้อมูล</b>${c.src}</div><div><b>ความถี่ในการรวบรวม</b>${c.fq}</div><div><b>ผู้รับผิดชอบ</b>${c.ow}</div><div><b>แหล่งจัดเก็บ</b>${c.st}</div></div>
+<div class="fg"><div><label>วันที่บันทึก</label><input type="date" id="fd" value="${new Date().toISOString().slice(0,10)}"></div>
+<div><label>ผู้ใส่ข้อมูล</label><input id="fb" value="${esc(lb)}" placeholder="ชื่อ-สกุล / หน่วยงาน"></div>
+${c.f.map(([k,l,t,o])=>`<div><label>${l}</label>${t=='s'?`<select id="f_${k}">${o.map(x=>`<option>${x}</option>`).join('')}</select>`:`<input id="f_${k}" type="${t=='n'?'number':'text'}" ${k=='score'?'min="1" max="5"':''}>`}</div>`).join('')}</div>
+<div id="dz" class="dz"><b>ลากไฟล์ PDF มาวางที่นี่</b><br><span class="mu">หรือคลิกเพื่อเลือกไฟล์ (PDF, Excel, CSV, Word, รูปภาพ · ไฟล์ละไม่เกิน 10 MB · วางได้หลายไฟล์)</span><input type="file" id="ff" multiple hidden accept=".pdf,.xlsx,.xls,.csv,.docx,.doc,.pptx,.png,.jpg,.jpeg,.txt,.json"></div><div id="fl" class="chips" style="margin-top:8px"></div>
+<p><button class="btn" onclick="add()">บันทึกเข้าฐานข้อมูลกลาง</button> <span class="mu" id="ok"></span></p></div>`;dzs()}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),kb=z=>z>1048576?(z/1048576).toFixed(1)+' MB':Math.max(1,Math.round(z/1024))+' KB';
+const rd=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+const gs=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+let FS=[];const OKX=/\.(pdf|xlsx|xls|csv|docx|doc|pptx|png|jpe?g|txt|json)$/i;
+function fli(){const o=$('#fl');if(!o)return;o.innerHTML=FS.map((f,i)=>`<button class="chip" onclick="FS.splice(${i},1);fli()">${esc(f.name)} (${kb(f.size)}) ✕</button>`).join('')}
+function dzs(){const z=$('#dz'),i=$('#ff');if(!z)return;const ad=fl=>{[...fl].forEach(f=>{if(OKX.test(f.name))FS.push(f);else alert('ไม่รองรับไฟล์ '+f.name)});fli()};
+z.onclick=()=>i.click();i.onchange=()=>{ad(i.files);i.value=''};
+['dragenter','dragover'].forEach(t=>z.addEventListener(t,ev=>{ev.preventDefault();z.classList.add('on')}));
+['dragleave','drop'].forEach(t=>z.addEventListener(t,ev=>{ev.preventDefault();z.classList.remove('on')}));
+z.addEventListener('drop',ev=>ad(ev.dataTransfer.files));fli()}
+window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+async function add(){const c=C[cat],r={c:cat,d:$('#fd').value,by:$('#fb').value.trim()};lb=r.by;
+for(const [k,,t] of c.f){const v=$('#f_'+k).value;if(t=='n'){if(v==='')continue;r[k]=+v}else r[k]=v}
+const fs=[];for(const f of FS){if(f.size>10*1048576){alert(f.name+' ใหญ่เกิน 10 MB ข้ามไฟล์นี้');continue}fs.push({n:f.name,m:f.type||'application/octet-stream',z:f.size,b:await rd(f)})}
+const tx=c.f.map(([k,l])=>r[k]!==undefined&&r[k]!==''?l+': '+r[k]:'').filter(Boolean).join(' · ');
+$('#ok').textContent='กำลังบันทึก...';
+try{const x=JSON.parse(await gs('addRecord',JSON.stringify(r),JSON.stringify(fs),c.n,tx));D.push(x);FS=[];v1();$('#ok').textContent='บันทึกแล้ว · รวมทั้งหมด '+D.length+' รายการ'+(x.fl&&x.fl.length?' · แนบไฟล์ '+x.fl.length+' ไฟล์':'')}catch(e){$('#ok').textContent='บันทึกไม่สำเร็จ: '+(e&&e.message||e)}}
+async function rm(i){if(!confirm('ลบรายการนี้และไฟล์แนบ?'))return;try{await gs('deleteRecord',D[i].id);D.splice(i,1);v2()}catch(e){alert('ลบไม่ได้: '+(e&&e.message||e))}}
+function v2(){const q=$('#fc')?$('#fc').value:'';const rows=D.map((d,i)=>[d,i]).filter(([d])=>q===''||d.c==q);
+$('#m').innerHTML=`<div class="kp"><div><b>${D.length}</b><span>รายการข้อมูลทั้งหมด</span></div>${C.map((x,i)=>`<div><b>${D.filter(d=>d.c==i).length}</b><span>${x.n}</span></div>`).join('')}</div>
+<div class="card"><div class="hd" style="margin-bottom:10px"><h2 style="margin:0">ข้อมูลทั้งหมดในฐานข้อมูลกลาง</h2><div><select id="fc" onchange="v2();$('#fc').value=this.value" style="width:auto"><option value="">ทุกด้าน</option>${C.map((x,i)=>`<option value="${i}">${i+1}. ${x.n}</option>`).join('')}</select> <button class="btn s" onclick="csv()">ส่งออก CSV</button> <button class="btn" onclick="tab=2;R()">วิเคราะห์ข้อมูล</button></div></div>
+${D.length?`<div class="tw"><table><tr><th>วันที่</th><th>ผู้ใส่ข้อมูล</th><th>ด้านข้อมูล</th><th>รายละเอียด</th><th>ไฟล์แนบ</th><th></th></tr>${rows.slice().reverse().slice(0,200).map(([d,i])=>`<tr><td>${d.d||''}</td><td>${esc(d.by||'-')}</td><td>${C[d.c].n}</td><td>${C[d.c].f.map(([k,l])=>d[k]!==undefined&&d[k]!==''?l+': '+esc(d[k]):'').filter(Boolean).join(' · ')}</td><td>${(d.fl||[]).map((f,j)=>`<a class="chip" href="${esc(f.u)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${esc(f.n)} (${kb(f.z)})</a>`).join(' ')||'-'}</td><td><button class="chip" onclick="rm(${i})">ลบ</button></td></tr>`).join('')}</table></div>`:'<p class="mu">ยังไม่มีข้อมูล เริ่มจากขั้นตอน ① หรือกด “โหลดข้อมูลตัวอย่าง”</p>'}</div>`;if(q!=='')$('#fc').value=q}
+function csv(){const h='วันที่,ผู้ใส่ข้อมูล,ด้านข้อมูล,รายละเอียด,ไฟล์แนบ\n',b=D.map(d=>[d.d,d.by||'',C[d.c].n,C[d.c].f.map(([k,l])=>d[k]!==undefined?l+': '+d[k]:'').join(' | '),(d.fl||[]).map(f=>f.n).join(' | ')].map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+h+b],{type:'text/csv'}));a.download='fio-big-data.csv';a.click()}
+function stat(k){const x=k?D.filter(d=>d.s==k):D,sc=x.filter(d=>d.c==1).map(d=>d.score),fn=x.filter(d=>d.c==2),bh=x.filter(d=>d.c==3),lg=x.filter(d=>d.c==5),iv=x.filter(d=>d.c==4);
+const ch={};lg.forEach(d=>ch[d.ch]=(ch[d.ch]||0)+(d.vis||0));const nd={};iv.forEach(d=>nd[d.need]=(nd[d.need]||0)+1);const sg={};iv.forEach(d=>sg[d.stage]=(sg[d.stage]||0)+1);
+return{n:x.length,sat:avg(sc),ns:sc.length,rev:sum(fn.map(d=>d.amt||0)),ord:fn.length,rep:bh.length?bh.filter(d=>d.rep=='ซื้อซ้ำ').length/bh.length:0,nb:bh.length,ch:Object.entries(ch).sort((a,b)=>b[1]-a[1]),nd:Object.entries(nd).sort((a,b)=>b[1]-a[1]),sg}}
+function bars(a,u=''){const m=Math.max(...a.map(x=>x[1]),1);return a.map(([l,v])=>`<div class="bar"><span class="l">${l}</span><i style="width:${v/m*55}%"></i><span>${u=='฿'?fm(v):v%1?f1(v):v}</span></div>`).join('')}
+function v3(){if(!D.length){$('#m').innerHTML='<div class="card"><p>ยังไม่มีข้อมูลให้วิเคราะห์ กรอกข้อมูลที่ขั้นตอน ① หรือโหลดข้อมูลตัวอย่าง</p></div>';return}
+const cnt=(c,k)=>{const o={};D.filter(d=>d.c==c).forEach(d=>o[d[k]]=(o[d[k]]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1])},n=c=>D.filter(d=>d.c==c).length;
+const od=cnt(2,'prod'),bh=cnt(3,'prod'),fb=cnt(1,'ch'),iv=cnt(4,'kind'),lg=[];D.filter(d=>d.c==5).forEach(d=>{const x=lg.find(y=>y[0]==d.ch);x?x[1]+=d.vis||0:lg.push([d.ch,d.vis||0])});lg.sort((a,b)=>b[1]-a[1]);
+const cp=fb.find(x=>x[0]=='ข้อร้องเรียน'),em=C.map((c,i)=>[c.n,n(i)]).filter(x=>!x[1]).map(x=>x[0]),nf=sum(D.map(d=>(d.fl||[]).length));
+const ins=[];if(od[0])ins.push(`สินค้า/บริการที่มีรายการซื้อมากที่สุด: “${od[0][0]}” (${od[0][1]} รายการ)`);
+if(bh[0])ins.push(`สินค้าที่ปรากฏในพฤติกรรมลูกค้าบ่อยที่สุด: “${bh[0][0]}” (${bh[0][1]} รายการ)`);
+if(cp)ins.push(`มีข้อร้องเรียน ${cp[1]} รายการ ควรตรวจสอบและแก้ไขตามลำดับ`);
+if(lg[0])ins.push(`ช่องทางที่ลูกค้าเข้าใช้มากที่สุด: ${lg[0][0]} (${fm(lg[0][1])} ครั้ง)`);
+if(em.length)ins.push(`ยังไม่มีข้อมูลด้าน: ${em.join(', ')}`);
+$('#m').innerHTML=`<div class="kp"><div><b>${D.length}</b><span>รายการข้อมูลทั้งหมด</span></div><div><b>${nf}</b><span>ไฟล์แนบ</span></div><div><b>${n(2)}</b><span>รายการการเงิน</span></div><div><b>${n(1)}</b><span>ความเห็นลูกค้า</span></div><div><b>${n(4)}</b><span>แบบสอบถาม/สัมภาษณ์</span></div></div>
+<div class="card"><h2>ข้อค้นพบจากการวิเคราะห์ข้อมูล</h2><ul>${ins.map(i=>`<li>${i}</li>`).join('')||'<li class="mu">ข้อมูลยังไม่พอ</li>'}</ul></div>
+<div class="two"><div class="card"><h3>ความครบถ้วนของข้อมูลทั้ง 6 ด้าน (จำนวนรายการ)</h3>${bars(C.map((c,i)=>[c.n,n(i)]))}</div>
+<div class="card"><h3>รายการการเงินตามสินค้า/บริการ</h3>${bars(od)}</div>
+<div class="card"><h3>สินค้า/บริการในพฤติกรรมลูกค้า</h3>${bars(bh)}</div>
+<div class="card"><h3>ความเห็นลูกค้าตามที่มา</h3>${bars(fb)}</div>
+<div class="card"><h3>แบบสอบถาม / บทสัมภาษณ์</h3>${bars(iv)}</div>
+<div class="card"><h3>ช่องทางที่ลูกค้าเข้าใช้ (จำนวนครั้ง)</h3>${bars(lg)}</div></div>
+${grp()}
+<p><button class="btn" onclick="tab=3;R()">นำกลุ่มลูกค้าไปจัดทำ Persona · Journey · Unmet Need</button></p>`}
+const gcard=g=>`<div class="gc"><b>${esc(g.n)}</b> <span class="mu">· ${g.t}</span><br>เกณฑ์แบ่งกลุ่ม: ${g.basis} · ศักยภาพ: ${g.pot}<br>${esc(g.desc)}<br><span class="mu">หลักฐานจากข้อมูลด้าน: ${g.ev.length?g.ev.map(i=>(i+1)+'. '+C[i].n+' ('+D.filter(d=>d.c==i).length+')').join(', '):'ยังไม่ระบุ'}</span><br><select onchange="gset('${g.id}','t',this.value)">${TM.map(x=>`<option ${x==g.t?'selected':''}>${x}</option>`).join('')}</select> <select onchange="gset('${g.id}','pot',this.value)">${PT.map(x=>`<option ${x==g.pot?'selected':''}>${x}</option>`).join('')}</select> <button class="chip" onclick="G=G.filter(x=>x.id!='${g.id}');sg2();v3()">ลบ</button></div>`;
+function gset(id,k,v){G.find(x=>x.id==id)[k]=v;sg2();v3()}
+function grp(){const sec=(t)=>G.filter(g=>g.t==t||g.t=='ทั้งสอง').map(gcard).join('')||'<p class="mu">ยังไม่มีกลุ่ม</p>';
+return `<div class="card"><h2>การวิเคราะห์เพื่อกำหนดกลุ่มลูกค้าของ อ.อ.ป.</h2><p class="mu">สรุปจากข้อมูลทั้ง 6 ด้านและไฟล์ที่แนบ แล้วกำหนดกลุ่มลูกค้าก่อนนำไปจัดทำ Persona กลุ่มตั้งต้นเป็นร่างจากตัวอย่าง Persona ควรปรับตามผลวิเคราะห์จริง</p>
+<div class="two"><div><h3>กลุ่มลูกค้าปัจจุบัน</h3>${sec('ปัจจุบัน')}</div><div><h3>กลุ่มลูกค้าอนาคต</h3>${sec('อนาคต')}</div></div>
+<h3 style="margin-top:14px">เพิ่มกลุ่มลูกค้า</h3><div class="fg"><div><label>ชื่อกลุ่ม</label><input id="gn"></div><div><label>ช่วงเวลา</label><select id="gt">${TM.map(x=>`<option>${x}</option>`).join('')}</select></div><div><label>เกณฑ์แบ่งกลุ่ม</label><select id="gb">${BS.map(x=>`<option>${x}</option>`).join('')}</select></div><div><label>ศักยภาพ</label><select id="gp">${PT.map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+<div style="margin-top:8px"><label>ลักษณะกลุ่ม / เหตุผลที่เลือก</label><input id="gd"></div>
+<div style="margin-top:8px"><label>หลักฐานจากข้อมูลด้าน</label><div class="ck">${C.map((c,i)=>`<label><input type="checkbox" class="ge" value="${i}">${i+1}. ${c.n}</label>`).join('')}</div></div>
+<p><button class="btn" onclick="addg()">เพิ่มกลุ่ม</button> <span class="mu" id="aim"></span></p></div>`}
+function addg(){const n=$('#gn').value.trim();if(!n)return;G.push({id:'g'+Date.now(),n,t:$('#gt').value,basis:$('#gb').value,desc:$('#gd').value,ev:[...document.querySelectorAll('.ge:checked')].map(x=>+x.value),pot:$('#gp').value,pk:''});sg2();v3()}
+function gl(id,v){G.find(x=>x.id==id).pk=v;sg2();v4()}
+function v4(){if(!G.find(x=>x.id==sg))sg=G[0]?G[0].id:'';const g=G.find(x=>x.id==sg);
+if(!g){$('#m').innerHTML='<div class="card"><p>ยังไม่มีกลุ่มลูกค้า กำหนดกลุ่มที่หน้า Data Analytic ก่อน</p><button class="btn" onclick="tab=2;R()">ไปหน้า Data Analytic</button></div>';return}
+const p=P[g.pk],sel=`<select onchange="gl('${g.id}',this.value)" style="width:auto"><option value="">ยังไม่เลือก</option>${SK.map(k=>`<option value="${k}" ${k==g.pk?'selected':''}>${SG[k]}</option>`).join('')}</select>`;
+$('#m').innerHTML=`<div class="chips">${G.map(x=>`<button class="chip ${x.id==sg?'on':''}" onclick="sg='${x.id}';v4()">${esc(x.n)} (${x.t})</button>`).join('')}</div>
+<div class="card"><h2>กลุ่มลูกค้า: ${esc(g.n)}</h2><p class="mu">${g.t} · เกณฑ์: ${g.basis} · ศักยภาพ: ${g.pot}<br>${esc(g.desc)}</p></div>
+${p?`<div class="card"><h2>Customer Persona — “${p.nm}”</h2><q>${p.src?'':'“'}${p.q}${p.src?'':'”'}</q><div class="pf">${p.pf.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div>${p.src?`<p class="mu" style="margin:10px 0 0">${p.src}</p>`:''}</div>
+<div class="card"><h2>Customer Journey และโอกาสของ อ.อ.ป.</h2><div class="jr">${ST.map((t,i)=>`<div><h4>${i+1}. ${t}</h4>${p.j[i]}</div>`).join('')}</div></div>
+<div class="card"><h2>Unmet Need ที่ยังไม่ได้รับการตอบสนอง</h2><div class="un"><ul style="margin:0;padding-left:18px">${p.nd.map(([t,d])=>`<li><b>${NT[t]}</b> — ${d}</li>`).join('')}</ul></div><p class="mu">นำไปต่อยอดพัฒนาผลิตภัณฑ์ บริการ กระบวนการ และโมเดลธุรกิจใหม่</p></div>`:'<div class="card"><p class="mu">กลุ่มนี้ยังไม่มีเนื้อหา Persona · Journey · Unmet Need</p></div>'}`}
+Object.assign(P,{
+r0:{nm:'ผู้จัดซื้อหน่วยงานราชการ/นิติบุคคล',q:'ซื้อไม้ ไม้แปรรูป และผลิตภัณฑ์เป็นโครงการตามงบประมาณและฤดูกาล ต้องการสินค้ามาตรฐานที่น่าเชื่อถือและขั้นตอนที่ราบรื่น',src:'สังเคราะห์จากรายงานไตรมาส 4/2568 (ข้อมูลฐานลูกค้าและข้อเสนอแนะ) ไม่ใช่ผลสัมภาษณ์โดยตรง ควรยืนยันกับไฟล์ Excel ฐานข้อมูลดิบและการสัมภาษณ์',pf:[['กลุ่ม','หน่วยงานราชการและนิติบุคคล'],['สินค้า','ไม้ ไม้แปรรูป ผลิตภัณฑ์ไม้ ในรูปแบบโครงการ'],['พฤติกรรม','ซื้อตามฤดูกาลหรืองบประมาณ'],['จุดแข็งของ อ.อ.ป.','มาตรฐานภาครัฐ น่าเชื่อถือ'],['ข้อจำกัดที่รายงานระบุ','ราคาสูงกว่าตลาด กระบวนการจัดซื้อไม่ยืดหยุ่น'],['ช่องทางติดต่อ','ยังไม่มีข้อมูลในรายงาน ควรสำรวจเพิ่ม']],
+nd:[[1,'ใบรับรองมาตรฐานและเอกสารประกอบการจัดซื้อที่ครบ ตรวจสอบได้'],[0,'สเปกและเอกสารเสนอราคาครบ เปรียบเทียบกับผู้ขายอื่นได้ง่าย'],[5,'ติดตามสถานะคำสั่งซื้อรายโครงการ'],[4,'จัดส่งตรงตามรอบงบประมาณและโครงการ'],[3,'คำปรึกษาเลือกวัสดุตามแบบโครงการ']],
+j:['รับรู้ผ่านทะเบียนผู้ขายและเอกสารเสนอราคาโครงการ','เปรียบเทียบสเปกและราคากับผู้ขายอื่น ต้องมีข้อมูลครบ','พิจารณาตามงบและเงื่อนไขจัดซื้อ จัดเอกสารประกอบให้ครบ','ยืนยันสั่งซื้อตามรอบงบประมาณ ลดขั้นตอนเอกสาร','ติดตามการจัดส่งและคุณภาพตามสัญญา','ซื้อซ้ำรอบถัดไป ดูแลแบบ Key Account']},
+r1:{nm:'ลูกค้าวัยกลางคน–ผู้สูงอายุ',q:'นิยมสินค้าทนทาน เช่น เฟอร์นิเจอร์ไม้จริง และเชื่อถือการติดต่อผ่านช่องทางที่คุ้นเคย',src:'สังเคราะห์จากรายงานไตรมาส 4/2568 (ข้อมูลฐานลูกค้าและข้อเสนอแนะ) ไม่ใช่ผลสัมภาษณ์โดยตรง ควรยืนยันกับไฟล์ Excel ฐานข้อมูลดิบและการสัมภาษณ์',pf:[['กลุ่ม','ลูกค้าวัยกลางคน–ผู้สูงอายุ'],['สินค้า','เฟอร์นิเจอร์ไม้จริงและสินค้าทนทาน'],['ช่องทาง','ช่องทางราชการ โทรศัพท์'],['ข้อสังเกตจากรายงาน','เป็นกลุ่มดั้งเดิม ซื้อตามฤดูกาลหรืองบประมาณ ยังไม่เจาะกลุ่มวัยรุ่น-วัยทำงาน']],
+nd:[[11,'ติดต่อสอบถามทางโทรศัพท์/เจ้าหน้าที่ได้สะดวก ตอบเร็ว'],[6,'เห็นของจริงหรือตัวอย่างก่อนซื้อ'],[0,'ข้อมูลสินค้าอ่านง่าย ขนาด วัสดุ การดูแลรักษา'],[4,'จัดส่ง ติดตั้ง และรับประกันหลังขายที่ไว้ใจได้'],[1,'ความมั่นใจเรื่องคุณภาพและมาตรฐานของไม้จริง']],
+j:['รับรู้จากคนรู้จัก หน่วยงาน และการติดต่อโดยตรง','สอบถามทางโทรศัพท์ ดูสินค้าจริงที่หน้าร้านหรือพื้นที่','เปรียบเทียบความทนทานและราคา ต้องมีข้อมูลที่เข้าใจง่าย','ตัดสินใจซื้อเมื่อมั่นใจคุณภาพ ชำระและรับสินค้าสะดวก','ใช้งานและดูแลรักษา ต้องการคำแนะนำและการรับประกัน','บอกต่อในกลุ่มคนใกล้ชิด ควรมีสิทธิพิเศษลูกค้าเดิม']},
+r2:{nm:'ผู้ประกอบการคู่ค้าประจำ',q:'ซื้อซ้ำสม่ำเสมอ 20 ครั้งขึ้นไป ส่วนใหญ่เป็นนิติบุคคลหรือลูกค้าธุรกิจ ต้องการสินค้ามาตรฐานต่อเนื่องและความสัมพันธ์ระยะยาว',src:'สังเคราะห์จากรายงานไตรมาส 4/2568 (ข้อมูลฐานลูกค้าและข้อเสนอแนะ) ไม่ใช่ผลสัมภาษณ์โดยตรง ควรยืนยันกับไฟล์ Excel ฐานข้อมูลดิบและการสัมภาษณ์',pf:[['ระดับ','ซื้อซ้ำระดับสูง 11 ราย'],['สินค้า','ไม้สัก ไม้แปรรูป ผลิตภัณฑ์ไม้'],['พื้นที่เด่น','ออป.กลาง และ ส.คช.'],['แนวทางจากรายงาน','Key Account/CRM ส่งอีการ์ดหรือของที่ระลึก สัมมนาเฉพาะกลุ่ม สิทธิ VIP']],
+nd:[[8,'สิทธิ VIP และสิทธิพิเศษสำหรับคู่ค้าประจำ'],[5,'ติดตามสถานะสั่งซื้อและจัดส่ง รวมหลายโครงการ'],[4,'บริการหลังขายและจัดส่งต่อเนื่องที่เชื่อถือได้'],[10,'สั่งผลิตตามขนาดและแบบที่ใช้ซ้ำ'],[1,'มาตรฐานและใบรับรองที่ตรวจสอบได้ทุกล็อต']],
+j:['เป็นคู่ค้าอยู่แล้ว ดูแลโดยผู้จัดการลูกค้าเฉพาะราย','แจ้งสินค้าและล็อตใหม่ก่อนตลาดทั่วไป','เปรียบเทียบราคาและเงื่อนไขพิเศษสำหรับคู่ค้า','สั่งซื้อซ้ำสะดวก มีเงื่อนไขชำระและส่งสม่ำเสมอ','ติดตามสถานะ ตรวจรับ และแก้ปัญหาทันที','เชิญสัมมนา กิจกรรม VIP และขอความเห็นเพื่อปรับปรุงสินค้า']},
+r3:{nm:'ผู้รับเหมา/ผู้ประกอบการรายโครงการ',q:'ซื้อซ้ำระดับกลาง 10–19 ครั้ง ซื้อเป็นรอบตามโครงการและฤดูกาล เป็นกลุ่มที่ควรผลักดันให้เติบโตเป็นระดับสูง',src:'สังเคราะห์จากรายงานไตรมาส 4/2568 (ข้อมูลฐานลูกค้าและข้อเสนอแนะ) ไม่ใช่ผลสัมภาษณ์โดยตรง ควรยืนยันกับไฟล์ Excel ฐานข้อมูลดิบและการสัมภาษณ์',pf:[['ระดับ','ซื้อซ้ำระดับกลาง 23 ราย'],['พฤติกรรม','ซื้อเป็นรอบตามโครงการก่อสร้างและท่องเที่ยว'],['พื้นที่เด่น','ภาคกลาง ภาคใต้ ภาคเหนือบน'],['แนวทางจากรายงาน','กิจกรรมการตลาดเฉพาะกลุ่ม ดูแลให้เติบโตเป็นระดับสูง']],
+nd:[[8,'ส่วนลดหรือโปรโมชันรายโครงการ และสะสมสิทธิเมื่อซื้อซ้ำ'],[3,'คำปรึกษาเทคนิคเลือกวัสดุตามโครงการ'],[4,'จัดส่งตรงตามรอบโครงการและฤดูกาล'],[5,'ติดตามสถานะคำสั่งซื้อ'],[0,'สเปกและราคาที่ชัดเจนสำหรับเสนองาน']],
+j:['เห็นโครงการใหม่ งานแสดงสินค้า หรือคำแนะนำจากคนในวงการ','สอบถามสเปก ราคา และตัวอย่างสำหรับโครงการ','เปรียบเทียบข้อเสนอรายโครงการกับผู้ขายรายอื่น','สั่งซื้อตามรอบโครงการ ต้องการโปรโมชันและเอกสารครบ','รับของตรงเวลา ใช้งานจริงในไซต์งาน แจ้งปัญหาได้เร็ว','มีสิทธิสะสมซื้อซ้ำและกิจกรรมเฉพาะกลุ่มเพื่อเลื่อนเป็นระดับสูง']},
+r4:{nm:'บุคคลทั่วไปที่ซื้อไม้ใช้เอง',q:'ซื้อซ้ำระดับต้น 6–9 ครั้ง ใช้ไม้ก่อสร้างและใช้ประโยชน์ในท้องถิ่น ต้องการข้อมูลความรู้และเหตุผลให้ซื้อถี่ขึ้น',src:'สังเคราะห์จากรายงานไตรมาส 4/2568 (ข้อมูลฐานลูกค้าและข้อเสนอแนะ) ไม่ใช่ผลสัมภาษณ์โดยตรง ควรยืนยันกับไฟล์ Excel ฐานข้อมูลดิบและการสัมภาษณ์',pf:[['ระดับ','ซื้อซ้ำระดับต้น 46 ราย (กลุ่มซื้อซ้ำที่ใหญ่สุด)'],['พฤติกรรม','ซื้อไม้เพื่อก่อสร้างและใช้ในท้องถิ่น'],['พื้นที่เด่น','ภาคตะวันออกเฉียงเหนือ เหนือล่าง'],['แนวทางจากรายงาน','ให้ข้อมูล ความรู้ และส่งเสริมการขาย']],
+nd:[[0,'ความรู้และข้อมูลการเลือกใช้ไม้ ชนิด ขนาด ราคา ที่เข้าใจง่าย'],[8,'ระบบสมาชิก/สะสมแต้มกระตุ้นให้ซื้อถี่ขึ้น'],[11,'ช่องทางสอบถามที่ตอบเร็ว'],[4,'จัดส่งถึงที่และบริการหลังขาย'],[6,'เห็นตัวอย่างไม้หรือของจริงก่อนซื้อ']],
+j:['รู้จักผ่านคนในพื้นที่ สื่อท้องถิ่น และจุดจำหน่ายของ อ.อ.ป.','สอบถามชนิดไม้ ขนาด ราคา ต้องการข้อมูลความรู้','เปรียบเทียบกับร้านไม้ในท้องถิ่น','ซื้อสำหรับงานก่อสร้างหรือใช้ประโยชน์ของตนเอง','นำไม้ไปใช้ ต้องการคำแนะนำการใช้งานและดูแล','ซื้อซ้ำเมื่อมีงานใหม่ ควรมีสมาชิกและส่วนลดกระตุ้นให้ซื้อถี่ขึ้น']}
+});
+function fix4(){let ch=0;G.forEach(g=>{const d=dg().find(x=>x.id==g.id);if(d&&/^c[0-4]$/.test(g.id)&&!g.pk){g.pk=d.pk;if(/^c[2-4]$/.test(g.id))g.n=d.n;ch=1}});if(ch)sg2()}
+const IV=[
+{t:'แค็ตตาล็อกดิจิทัลสองภาษา + QR ข้อมูลสินค้า',ty:'ผลิตภัณฑ์',h:['รวบรวมสเปก ชนิดไม้ ขนาด การดูแลรักษา ไว้ในฐานข้อมูลสินค้ากลาง','สร้างหน้าสินค้าไทย/อังกฤษ และ QR บนสินค้าให้สแกนดูข้อมูลได้ทันที','ให้ทีมขายและลูกค้าค้นหา เปรียบเทียบ และดาวน์โหลดสเปกได้ที่เดียว'],d:[0,3,5],k:'สัดส่วนสินค้าที่มีข้อมูลครบทั้ง 2 ภาษา · ยอดเปิดดูหน้าสินค้า'},
+{t:'ทะเบียนใบรับรองดิจิทัลผูกกับสินค้า',ty:'กระบวนการ',h:['เก็บใบรับรอง FSC CE E0 Low VOC พร้อมเลขที่และวันหมดอายุเป็นข้อมูลกลาง','ผูกใบรับรองกับสินค้าแต่ละรายการ แจ้งเตือนก่อนหมดอายุอัตโนมัติ','แสดงตรารับรองและให้ตรวจเลขที่ได้จากหน้าสินค้า'],d:[0,1],k:'สินค้าที่มีใบรับรองตรวจสอบได้ (%) · ใบรับรองที่หมดอายุโดยไม่ทันแจ้ง'},
+{t:'ระบบตรวจสอบย้อนกลับ (Traceability) จากแปลงปลูกถึงผลิตภัณฑ์',ty:'ผลิตภัณฑ์',h:['บันทึกข้อมูลแปลงปลูก พิกัด ชนิดพันธุ์ ล็อตการตัดฟัน และการแปรรูปในทุกขั้น','ออกรหัส/QR ประจำล็อตหรือผลิตภัณฑ์ ผูกกับข้อมูลที่ผ่านการตรวจสอบคุณภาพตามหลักการกำกับดูแลข้อมูล','หน้าเว็บเล่าที่มา แผนที่แปลง และไทม์ไลน์การผลิต ให้ลูกค้าสแกนตรวจสอบเอง'],d:[0,3,5],k:'สัดส่วนผลิตภัณฑ์ที่ตรวจย้อนกลับได้ครบสาย · จำนวนการสแกนตรวจสอบ'},
+{t:'แพลตฟอร์มปรึกษาด้านวัสดุและออกแบบ',ty:'บริการ',h:['รวบรวมกรณีศึกษา ผลงาน และคำแนะนำทางเทคนิคเป็นคลังความรู้','ให้ลูกค้าระบุประเภทโครงการ แล้วระบบแนะนำวัสดุที่เหมาะสม','นัดปรึกษาผู้เชี่ยวชาญ/ทีมออกแบบผ่านระบบออนไลน์'],d:[3,4],k:'จำนวนการปรึกษา · อัตราปรึกษาแล้วสั่งซื้อ'},
+{t:'ระบบบริหารงานจัดส่ง ติดตั้ง และหลังการขาย',ty:'กระบวนการ',h:['รับเรื่องหลังขายและงานติดตั้งผ่านระบบเดียว มีเลขติดตามทุกเรื่อง','กำหนดเวลามาตรฐานการตอบและแก้ไข (SLA) พร้อมแจ้งเตือนเมื่อเกินกำหนด','เก็บคะแนนความพึงพอใจหลังปิดงานเข้าฐานข้อมูลกลาง'],d:[1,2,4],k:'เวลาตอบและปิดงานเฉลี่ย · ข้อร้องเรียนซ้ำ'},
+{t:'ระบบติดตามสถานะคำสั่งซื้อแบบเรียลไทม์',ty:'บริการ',h:['เชื่อมระบบสั่งซื้อ คลังสินค้า และการจัดส่งให้สถานะอัปเดตอัตโนมัติ','แจ้งสถานะผ่าน LINE OA และหน้าเว็บ','มีหน้าติดตามคำสั่งซื้อสำหรับลูกค้าองค์กรที่เห็นหลายโครงการพร้อมกัน'],d:[2,5],k:'คำถาม “ของถึงไหน” ที่ลดลง · อัตราส่งตรงเวลา'},
+{t:'ระบบขอตัวอย่างวัสดุออนไลน์ + ชุดตัวอย่างสำเร็จรูป',ty:'ผลิตภัณฑ์',h:['จัดชุดตัวอย่างไม้ตามชนิดและผิวสัมผัสที่สั่งซ้ำบ่อย','เปิดให้ขอตัวอย่างออนไลน์ ติดตามการจัดส่งและผลตอบรับ','ต่อยอดเป็นการดูไม้ในพื้นที่จริงด้วยภาพ AR'],d:[3,4],k:'เวลาจากขอถึงได้รับตัวอย่าง · อัตราตัวอย่างที่ต่อยอดเป็นคำสั่งซื้อ'},
+{t:'คอลเลกชันดีไซน์ร่วมกับนักออกแบบรุ่นใหม่',ty:'ผลิตภัณฑ์',h:['ใช้ข้อมูลแนวโน้มตลาดและพฤติกรรมซื้อกำหนดโจทย์ดีไซน์','ร่วมออกแบบกับนักออกแบบ/นักศึกษา ทดลองต้นแบบกับกลุ่มเป้าหมาย','ปรับตามผลทดสอบ แล้วเปิดขายเป็นคอลเลกชันจำกัด'],d:[0,1,3],k:'คะแนนความพึงพอใจต่อดีไซน์ · ยอดขายคอลเลกชันใหม่'},
+{t:'โปรแกรมสมาชิกที่เสนอสิทธิ์ตามพฤติกรรมลูกค้า',ty:'โมเดลธุรกิจ',h:['ใช้ฐานข้อมูลลูกค้าจัดกลุ่มสมาชิกตามประวัติซื้อและความสนใจ','เสนอสิทธิพิเศษ ส่วนลด หรือบริการก่อนใครตามกลุ่ม','วัดผลการใช้สิทธิ์และปรับเงื่อนไขทุกไตรมาส'],d:[2,3,5],k:'จำนวนสมาชิกที่ใช้งานจริง · อัตราซื้อซ้ำของสมาชิก'},
+{t:'โครงการซื้อสินค้า ร่วมปลูกป่า และติดตามผลได้',ty:'โมเดลธุรกิจ',h:['กำหนดสัดส่วนการปลูกป่าต่อการซื้อ เชื่อมกับงานสวนป่าและธุรกิจคาร์บอนของ อ.อ.ป.','ลูกค้าติดตามต้นไม้ที่ร่วมปลูกผ่านเว็บ/แอป พร้อมรายงานผลประจำปี','จัดกิจกรรมปลูกป่าที่ลูกค้าร่วมได้จริง'],d:[0,1,4],k:'จำนวนต้นไม้ที่ปลูกร่วมกับลูกค้า · จำนวนลูกค้าที่ร่วมกิจกรรม'},
+{t:'ระบบวิเคราะห์เทรนด์และสั่งผลิตตามขนาด',ty:'โมเดลธุรกิจ',h:['รวบรวมแนวโน้มตลาดและยอดค้นหา/ยอดขายเป็นรายงานรายไตรมาส','เปิดบริการสั่งผลิตตามขนาดและแบบที่ลูกค้ากำหนด','นำคำสั่งที่ซ้ำบ่อยกลับมาพัฒนาเป็นรุ่นมาตรฐาน'],d:[0,2,3],k:'จำนวนแบบใหม่ต่อปี · สัดส่วนรายได้จากสินค้าสั่งผลิตพิเศษ'},
+{t:'ผู้ช่วยตอบคำถามบน LINE OA ส่งต่อเจ้าหน้าที่ได้',ty:'บริการ',h:['รวมคำถามที่ถูกถามบ่อยและข้อมูลสินค้าเป็นฐานความรู้','ให้แชทบอทตอบเบื้องต้น ส่งต่อเจ้าหน้าที่เมื่อตอบไม่ได้','วิเคราะห์คำถามเพื่อหาความต้องการใหม่เข้าฐานข้อมูลกลาง'],d:[1,4,5],k:'เวลาตอบครั้งแรก · สัดส่วนคำถามที่ตอบได้โดยไม่ต้องส่งต่อ'}];
+let vg='all';
+function v5(){const gs=G.filter(g=>P[g.pk]),sel=vg=='all'?null:G.find(x=>x.id==vg);
+const ids=sel&&P[sel.pk]?P[sel.pk].nd.map(x=>x[0]):NT.map((_,i)=>i).filter(i=>gs.some(g=>P[g.pk].nd.some(x=>x[0]==i)));
+if(!gs.length){$('#m').innerHTML='<div class="card"><p>ยังไม่มีกลุ่มลูกค้าที่มี Unmet Need กำหนดกลุ่มที่หน้า Data Analytic ก่อน</p></div>';return}
+$('#m').innerHTML=`<div class="chips"><button class="chip ${vg=='all'?'on':''}" onclick="vg='all';v5()">ทุกกลุ่ม</button>${gs.map(g=>`<button class="chip ${vg==g.id?'on':''}" onclick="vg='${g.id}';v5()">${esc(g.n)}</button>`).join('')}</div>
+<div class="card"><h2>นำ Unmet Need ไปสร้างนวัตกรรม</h2><p class="mu">แต่ละความต้องการที่ยังไม่ได้รับการตอบสนอง แปลงเป็นแนวทางนวัตกรรมด้านผลิตภัณฑ์ การให้บริการ กระบวนการ หรือโมเดลธุรกิจใหม่ ตามภาพกระบวนการ FIO Big Data พร้อมข้อมูลที่ต้องใช้และตัวชี้วัด · ตั้งสถานะเพื่อคัดเลือกเรื่องที่จะทำได้</p></div>
+${ids.map(i=>{const v=IV[i],who=gs.filter(g=>P[g.pk].nd.some(x=>x[0]==i)),dsc=sel&&P[sel.pk]?P[sel.pk].nd.find(x=>x[0]==i)[1]:'';
+return `<div class="card"><div class="hd"><h3 style="margin:0">Unmet Need: ${NT[i]}</h3><select style="width:auto" onchange="IS['${i}']=this.value;google.script.run.saveInnov(JSON.stringify(IS))">${['พิจารณา','เลือกทำ','ชะลอ'].map(x=>`<option ${(IS[i]||'พิจารณา')==x?'selected':''}>${x}</option>`).join('')}</select></div>
+<p class="mu" style="margin:4px 0 10px">${dsc?esc(dsc)+' · ':''}พบใน: ${who.map(g=>esc(g.n)).join(', ')}</p>
+<div class="gc" style="margin:0"><b>${v.t}</b> <span class="mu">· นวัตกรรมด้าน${v.ty}</span><ol style="margin:6px 0 8px;padding-left:20px">${v.h.map(x=>`<li>${x}</li>`).join('')}</ol>
+<span class="mu">ข้อมูลที่ใช้: ${v.d.map(j=>(j+1)+'. '+C[j].n).join(', ')}<br>ตัวชี้วัดความสำเร็จ: ${v.k}</span></div></div>`}).join('')}`}
+async function load(){$('#m').innerHTML='<div class="card"><p>กำลังโหลดข้อมูล...</p></div>';try{const x=JSON.parse(await gs('getAll'));D=x.records||[];ME=x.me||'';if(!lb)lb=ME;if(x.groups&&x.groups.length)G=x.groups;else{G=dg();sg2()}fix4();IS=x.innov||{};R()}catch(e){$('#m').innerHTML='<div class="card"><p>โหลดข้อมูลไม่สำเร็จ: '+esc(e&&e.message||e)+'</p></div>'}}
+load();
+</script></body></html>
